@@ -1,0 +1,34 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: burnout_mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    command: ["mongod", "--wiredTigerCacheSizeGB", "1.2"]
+    # WiredTiger cache namerno ograničen (default bi bio ~50% RAM-1GB) —
+    # mašina ima ~5.86GB RAM ukupno, pa mu ne dajemo da pojede sve.
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: burnout_metabase
+    restart: unless-stopped
+    profiles: ["viz"]
+    # Pod profilom "viz" -> ne pokreće se sa običnim `docker compose up`.
+    # Diže se samo kad je potreban: docker compose --profile viz up -d metabase
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx768m"
+    volumes:
+      - metabase_data:/metabase.db
+      # trajno čuva admin nalog, konekciju na MongoDB, kartice i dashboard
+      # da bi preživeli "docker compose down" (ne samo stop)
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:
+  metabase_data:

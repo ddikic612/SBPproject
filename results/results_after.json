@@ -1,0 +1,113 @@
+{
+  "q1_productivity_by_work_mode": {
+    "explain": {
+      "stages": [
+        "IXSCAN",
+        "PROJECTION_COVERED"
+      ],
+      "uses_collscan": false,
+      "uses_ixscan": true,
+      "totalDocsExamined": 0,
+      "totalKeysExamined": 5000000,
+      "nReturned": 5000000
+    },
+    "timing": {
+      "runs_seconds": [
+        5.3287,
+        5.347,
+        5.4317
+      ],
+      "min_seconds": 5.3287,
+      "median_seconds": 5.347
+    }
+  },
+  "q2_category_by_occupation": {
+    "explain": {
+      "stages": [
+        "IXSCAN",
+        "PROJECTION_COVERED"
+      ],
+      "uses_collscan": false,
+      "uses_ixscan": true,
+      "totalDocsExamined": 0,
+      "totalKeysExamined": 5000000,
+      "nReturned": 5000000
+    },
+    "timing": {
+      "runs_seconds": [
+        5.9508,
+        6.3933,
+        5.9774
+      ],
+      "min_seconds": 5.9508,
+      "median_seconds": 5.9774
+    }
+  },
+  "q3_burnout_by_age_group": {
+    "explain": {
+      "stages": [
+        "IXSCAN",
+        "PROJECTION_COVERED"
+      ],
+      "uses_collscan": false,
+      "uses_ixscan": true,
+      "totalDocsExamined": 0,
+      "totalKeysExamined": 5000000,
+      "nReturned": 5000000
+    },
+    "timing": {
+      "runs_seconds": [
+        5.5804,
+        5.4082,
+        5.3246
+      ],
+      "min_seconds": 5.3246,
+      "median_seconds": 5.4082
+    }
+  },
+  "q4_stress_fatigue_exhaustion_late_night": {
+    "explain": {
+      "stages": [
+        "IXSCAN",
+        "PROJECTION_COVERED"
+      ],
+      "uses_collscan": false,
+      "uses_ixscan": true,
+      "totalDocsExamined": 0,
+      "totalKeysExamined": 3249966,
+      "nReturned": 3249966
+    },
+    "timing": {
+      "runs_seconds": [
+        4.3247,
+        4.3783,
+        4.311
+      ],
+      "min_seconds": 4.311,
+      "median_seconds": 4.3247
+    }
+  },
+  "q5_high_risk_profile_share_by_occupation": {
+    "explain": {
+      "stages": [
+        "FETCH",
+        "IXSCAN",
+        "PROJECTION_SIMPLE"
+      ],
+      "uses_collscan": false,
+      "uses_ixscan": true,
+      "totalDocsExamined": 176990,
+      "totalKeysExamined": 176990,
+      "nReturned": 176990
+    },
+    "timing": {
+      "runs_seconds": [
+        8.5082,
+        8.4349,
+        8.2521
+      ],
+      "min_seconds": 8.2521,
+      "median_seconds": 8.4349
+    }
+  }
+}

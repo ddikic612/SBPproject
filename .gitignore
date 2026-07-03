@@ -1,0 +1,8 @@
+# izvorni skup podataka je prevelik za GitHub (~658MB, limit je 100MB/fajl)
+# preuzima se sa: https://kaggle.com/datasets/aiexplorer77/digital-burnout-and-productivity-analytics
+data/*.csv
+
+__pycache__/
+*.pyc
+
+.metabase_backup_tmp/
